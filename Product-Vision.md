@@ -34,9 +34,9 @@ Secondary users:
 * Startup accelerators, sponsors, and universities (who benefit from stronger project follow-through).
 
 # Moore
-**FOR **hackathon organizers
-**WHO **need to form teams likely to become startups
+**FOR** hackathon organizers
+**WHO** need to form teams likely to become startups
 **THE** Hackathon web app is a team-matching platform
 **THAT** groups participants by entrepreneurial motivation and skills, increasing the chance of post-event continuation
-**UNLIKE **standard event-management or generic matchmaking tools
+**UNLIKE** standard event-management or generic matchmaking tools
 **OUR PRODUCT** offers a motivation-driven algorithm and an interactive team-building interface.
