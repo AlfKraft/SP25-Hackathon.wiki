@@ -39,8 +39,8 @@ Goal: The goal of this iteration is to gather and refine all the necessary funct
 Goal: The main goal of this iteration is to start work on the application and implement at least one of the core use cases.
 
 ### Activities:
-1. At least one of the core use cases has been developed and is working locally.
-2. CI has been thought of and at least automatic linting is implemented.
+1. At least one of the core use cases has been developed and is working locally. [Issue 8](https://github.com/AlfKraft/SP25-Hackathon/issues/8) [9](https://github.com/AlfKraft/SP25-Hackathon/issues/9) [10](https://github.com/AlfKraft/SP25-Hackathon/issues/10) [11](https://github.com/AlfKraft/SP25-Hackathon/issues/12)
+2. CI has been thought of and at least automatic linting is implemented. [Issue 12](https://github.com/AlfKraft/SP25-Hackathon/issues/12)
 3. At least 75% of the requirements are included in use cases.
 4. UI mockups exist on paper and are understandable to the customer.
 5. The tasks are estimated and the estimates have been discussed with the customer.
