@@ -27,7 +27,7 @@ By prioritizing entrepreneurial motivation and skills in team formation, the web
 Primary users/customers:
 * Hackathon organizers worldwide (universities, incubators, tech communities) who register participants and manage team formation.
 
-# Secondary users: 
+Secondary users: 
 
 * Hackathon participants (whose data is used and who benefit from better-matched teams).
 
