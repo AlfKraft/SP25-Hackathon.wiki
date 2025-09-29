@@ -1,6 +1,4 @@
-# Use Cases
-
-## UC-1 Upload Participant Data
+# UC-1 Upload Participant Data
 
 **Actor**: Hackathon organizer
 
@@ -26,7 +24,7 @@ Imported data appears in Participants with search + filter.
 
 Data stored per FR-9 (at-rest encryption or secured store configured).
 
-## UC-2 Automatic Team Formation
+# UC-2 Automatic Team Formation
 
 **Actor**: Hackathon organizer
 
