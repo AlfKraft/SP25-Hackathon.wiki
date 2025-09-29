@@ -1,4 +1,3 @@
-# Participant Data Management
 
 NFR-1 (Must-have) – As a hackathon organizer, I want to upload a participant database with up to 500 participants and have it processed within 10 seconds, so that the system can process registrations without manual re-entry.
 Measurement: Uploading a 500-row CSV-file, the hosted solution completes processing and displays a confirmation in less than 10 seconds.
