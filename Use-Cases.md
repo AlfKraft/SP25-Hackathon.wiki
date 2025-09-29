@@ -10,7 +10,8 @@
 
 **Related FRs**: FR-1, FR-2 (search visibility after import), FR-9 (secure storage), FR-15 (if integration used)
 
-### Story:
+**Story:**
+
 The organizer navigates to Participants → Upload, selects a CSV/Excel exported from registration, and uploads it. The system validates headers and required fields, shows any errors/warnings, and (if needed) lets the organizer map columns (e.g., “MotivationToStartup” → entrepreneurial_motivation). After confirmation, valid rows are imported; a summary shows imported/updated/skipped counts. The organizer can immediately search and filter the list to spot-check entries.
 
 **Iteration 1 Acceptance (DoD) – concise:**
@@ -35,7 +36,8 @@ Data stored per FR-9 (at-rest encryption or secured store configured).
 
 **Related FRs**: FR-4 (auto group), FR-6 (ranked suggestions)
 
-### Story:
+**Story:**
+
 With participants loaded, the organizer opens Team Formation → Generate. They set parameters (target team size/range, motivation vs. skills weight) and run matching. The system scores and proposes team sets, showing each team’s motivation alignment and skills coverage. The organizer reviews and saves a Draft Teams configuration as the starting point for later refinement.
 
 **Iteration 1 Acceptance (DoD) – concise:**
