@@ -1,4 +1,4 @@
-# 🧩 Participant Data Management
+# Participant Data Management
 
 # UC-1. Validate Upload File (Pre-Processing)
 **Primary Actor:** Hackathon Organizer  
@@ -103,7 +103,7 @@
 
 ---
 
-# 🧮 Team Formation & Matching
+# Team Formation & Matching
 
 # UC-6. Configure and Generate Teams (Automatic Formation)
 **Primary Actor:** Organizer  
@@ -165,7 +165,7 @@
 
 ---
 
-# 🧭 User Guidance & Support
+# User Guidance & Support
 
 # UC-9. View Organizer Guidelines Page
 **Primary Actor:** Organizer  
@@ -191,7 +191,7 @@
 
 ---
 
-# 🔐 Security, Access & Integration
+# Security, Access & Integration
 
 # UC-11. Manage User Roles and Permissions
 **Primary Actor:** Admin / Organizer  
