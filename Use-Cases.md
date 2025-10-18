@@ -1,47 +1,236 @@
-# UC-1 Upload Participant Data
+## UC-1. Validate Upload File (Pre-Processing)
+**Primary Actor:** Hackathon Organizer  
+**Related FRs:** FR-1, FR-9, FR-15  
+**Goal:** Validate CSV/XLSX participant data before import.
 
-Primary Actor: Hackathon organizer
+### Main Flow
+1. Organizer selects a file.  
+2. System validates file type, headers, and row format.  
+3. System produces a **Validation Report** (valid/invalid rows, missing headers, top errors).
 
-Scope: Hackathon team-formation web app
+### Alternate Flows
+- A1: Unsupported file → error `UPL_001_UNSUPPORTED_TYPE`.  
+- A2: 0 valid rows → error `UPL_NO_VALID`; import disabled.
 
-Level: User goal
+### Acceptance Criteria
+- **AC-1.1** File types limited to .csv and .xlsx; others rejected with `UPL_001_UNSUPPORTED_TYPE`.  
+- **AC-1.2** Validation report includes `totalRows`, `validRows`, `invalidRows`, `missingRequiredHeaders`, and `topErrors`.  
+- **AC-1.3** If `validRows == 0`, `UPL_NO_VALID` appears in `topErrors`.  
+- **AC-1.4** At least three error types (by frequency) are displayed.  
+- **AC-1.5** Validation completes within 10 s for ≤ 5 000 rows.
 
-Related FRs: FR-1, FR-2 (search after import), FR-9 (secure storage), FR-15 (integration if used)
+---
 
-Story:
+## UC-2. Map Unrecognized Headers
+**Primary Actor:** Organizer  
+**Related FRs:** FR-1, FR-15  
+**Goal:** Map unknown headers to expected system fields.
 
-The organizer opens Participants → Upload, selects a CSV/Excel file exported from the registration form, and starts the upload. The system validates headers and required fields, highlights any errors or warnings, and—if necessary—lets the organizer map unknown columns (e.g., MotivationToStartup → entrepreneurial_motivation). After confirmation, all valid rows are imported. A summary shows how many records were imported, updated, or skipped, and the data immediately becomes searchable and filterable.
+### Main Flow
+1. System lists unmapped headers.  
+2. Organizer links them manually or confirms auto-suggested matches.  
+3. System re-runs validation with new mapping.
 
-**Iteration 1 Acceptance:**
+### Acceptance Criteria
+- **AC-2.1** All unmapped headers displayed in mapping table.  
+- **AC-2.2** Auto-suggested mapping shown when similarity ≥ 0.7.  
+- **AC-2.3** Import button disabled until all required headers mapped.  
+- **AC-2.4** Re-validation instantly updates `unmappedHeaders` and `missingRequiredHeaders`.
 
-Valid CSV/XLSX files import successfully with a summary of imported/updated/skipped records.
+---
 
-Header validation and required-field checks are performed.
+## UC-3. Import Valid Participant Data
+**Primary Actor:** Organizer  
+**Related FRs:** FR-1, FR-2, FR-9  
+**Goal:** Persist validated participant data.
 
-Column-mapping is available for mismatched headers.
+### Main Flow
+1. Organizer confirms import.  
+2. System inserts new participants; updates existing ones (email key).  
+3. System returns **Import Summary** (inserted/updated/skipped).
 
-Imported records appear in Participants and can be searched and filtered.
+### Alternate Flows
+- A1: DB error → rollback, `IMP_DB_FAIL`.  
+- A2: Duplicate emails → deduped (latest wins).
 
-Data is stored securely in line with FR-9 (e.g., at-rest encryption or equivalent protection).
+### Acceptance Criteria
+- **AC-3.1** Summary lists `inserted`, `updated`, `skipped`, `deduped`.  
+- **AC-3.2** `skipped.csv` download contains row number + error codes.  
+- **AC-3.3** Transaction rolls back on any DB write error.  
+- **AC-3.4** Import of 5 000 rows completes ≤ 20 s.  
+- **AC-3.5** Encrypted storage verified (at-rest encryption active).
 
-# UC-2 Automatic Team Formation
+---
 
-Primary Actor: Hackathon organizer
+## UC-4. Search and Filter Participants
+**Primary Actor:** Organizer  
+**Related FRs:** FR-2  
+**Goal:** Locate participants efficiently.
 
-Scope: Hackathon team-formation web app
+### Main Flow
+1. Organizer searches by name/email.  
+2. Filters by motivation and skills.
 
-Level: User goal
+### Acceptance Criteria
+- **AC-4.1** Search latency ≤ 500 ms for 1 000 records.  
+- **AC-4.2** Motivation filter supports Low/Medium/High.  
+- **AC-4.3** Skill filter uses top 10 skills dynamically.  
+- **AC-4.4** Combined search + filter works conjunctively.
 
-Related FRs: FR-4 (automatic grouping), FR-6 (ranked suggestions)
+---
 
-Story:
+## UC-5. Export or Erase Personal Data (GDPR)
+**Actors:** Participant (request), Organizer/Admin (execute)  
+**Related FRs:** FR-3, FR-9, FR-10, FR-11  
+**Goal:** Fulfil GDPR right to access and erasure.
 
-After participants are loaded, the organizer navigates to Team Formation → Generate. They configure key parameters (such as desired team size range and the weight given to motivation versus skills) and launch the matching process. The system analyzes the participant data and proposes draft teams, displaying each team’s motivation alignment and skills coverage along with ranking indicators. The organizer reviews these suggestions and saves a Draft Teams configuration to use as the base for any later manual adjustments.
+### Main Flow (Export)
+1. Participant requests data copy.  
+2. System generates JSON + CSV with all fields.
 
-**Iteration 1 Acceptance:**
+### Main Flow (Erasure)
+1. Participant requests deletion.  
+2. Admin confirms; system deletes records and logs action.
 
-Organizer can configure team-generation parameters
+### Acceptance Criteria
+- **AC-5.1** Export produced within 1 business day of request.  
+- **AC-5.2** Export includes field list and source batch ID.  
+- **AC-5.3** Deletion creates audit log (email hash, timestamp, admin ID).  
+- **AC-5.4** PII columns stored encrypted (AES-256 or DB TDE).  
+- **AC-5.5** Deleted data no longer searchable or exportable.
 
-System produces draft teams with measurable motivation and skills coverage
+---
 
-Suggested teams are presented in a ranked, easy-to-compare view
+## UC-6. Configure and Generate Teams (Automatic Formation)
+**Primary Actor:** Organizer  
+**Related FRs:** FR-4, FR-6  
+**Goal:** Automatically create balanced teams.
+
+### Main Flow
+1. Organizer sets team size range (min/max) and weight slider (0–100).  
+2. System analyzes participants and proposes draft teams.  
+3. Organizer reviews TeamScore, Motivation %, Skills %.  
+4. Organizer saves snapshot for comparison.
+
+### Alternate Flows
+- A1: Too few participants → warning + disable Generate.  
+- A2: Missing target skills → system auto-detects top 5 skills.
+
+### Acceptance Criteria
+- **AC-6.1** Slider 0–100 (step 5) affects score calculation live.  
+- **AC-6.2** TeamScore = `round(100*(W*M+(1-W)*S))`.  
+- **AC-6.3** Each team shows TeamScore, Motivation %, Skills %, Size.  
+- **AC-6.4** ≥ 80 % of teams contain ≥ 1 High-motivation member (if available).  
+- **AC-6.5** Generation ≤ 5 s for 60-participant dataset.  
+- **AC-6.6** Scores color-coded (red 0-39, amber 40-69, green 70-100).
+
+---
+
+## UC-7. Manually Adjust Teams (Visual Interface)
+**Primary Actor:** Organizer  
+**Related FRs:** FR-5  
+**Goal:** Fine-tune teams manually.
+
+### Main Flow
+1. Organizer drags participants between teams.  
+2. System recalculates TeamScore in real time.  
+3. Organizer saves revised snapshot.
+
+### Acceptance Criteria
+- **AC-7.1** Drag-and-drop UI supports reassignment between teams.  
+- **AC-7.2** Scores update within 1 s of move.  
+- **AC-7.3** Undo/redo stack ≥ 5 steps (optional Iteration 2).  
+- **AC-7.4** Snapshots versioned and timestamped.
+
+---
+
+## UC-8. View and Compare Team Suggestions
+**Primary Actor:** Organizer  
+**Related FRs:** FR-6  
+**Goal:** Evaluate alternative team drafts.
+
+### Main Flow
+1. System lists saved draft snapshots with scores.  
+2. Organizer selects two or more drafts to compare.
+
+### Acceptance Criteria
+- **AC-8.1** Each draft displays TeamScore range (min/avg/max).  
+- **AC-8.2** Comparison view shows differences in Motivation and Skills coverage.  
+- **AC-8.3** Snapshots retrievable by ID and timestamp.  
+- **AC-8.4** View loads ≤ 2 s for ≤ 10 snapshots.
+
+---
+
+## UC-9. View Organizer Guidelines Page
+**Primary Actor:** Organizer  
+**Related FRs:** FR-7  
+**Goal:** Access best-practice guides inside the app.
+
+### Acceptance Criteria
+- **AC-9.1** Guidelines menu visible from dashboard.  
+- **AC-9.2** Content organized into sections (e.g., Pre-Event, During, Post).  
+- **AC-9.3** Responsive design verified on mobile and desktop.
+
+---
+
+## UC-10. Receive Automatic Milestone Reminders
+**Primary Actor:** Organizer  
+**Related FRs:** FR-8  
+**Goal:** Stay on schedule with event milestones.
+
+### Acceptance Criteria
+- **AC-10.1** Organizer can define key dates (start, team freeze, demo day).  
+- **AC-10.2** System sends email or dashboard alerts at configurable intervals.  
+- **AC-10.3** Notification history logged per user.
+
+---
+
+## UC-11. Manage User Roles and Permissions
+**Primary Actor:** Admin / Organizer  
+**Related FRs:** FR-13  
+**Goal:** Enforce role-based access.
+
+### Acceptance Criteria
+- **AC-11.1** Roles = Organizer, Co-Organizer, Participant, Admin.  
+- **AC-11.2** Unauthorized users receive HTTP 403.  
+- **AC-11.3** Role permissions configurable via admin panel.  
+- **AC-11.4** Changes audited with timestamp and actor ID.
+
+---
+
+## UC-12. Import Participant Data from External Tools
+**Primary Actor:** Organizer  
+**Related FRs:** FR-15  
+**Goal:** Integrate registration forms (Google Forms, Typeform).
+
+### Acceptance Criteria
+- **AC-12.1** OAuth connection established for external API.  
+- **AC-12.2** Preview shows fetched rows and mapped fields before import.  
+- **AC-12.3** Import follows same validation rules as UC-1 – UC-3.
+
+---
+
+## UC-13. Export Final Teams to Communication Tools
+**Primary Actor:** Organizer  
+**Related FRs:** FR-16  
+**Goal:** Push team info to Slack or email lists.
+
+### Acceptance Criteria
+- **AC-13.1** Organizer selects target service (Slack, Email, CSV).  
+- **AC-13.2** System sends team details successfully and returns status per team.  
+- **AC-13.3** Failures logged with error code and timestamp.
+
+---
+
+## UC-14. Access Responsive Web Interface
+**Primary Actor:** Organizer / Participant  
+**Related FRs:** FR-12, FR-14  
+**Goal:** Provide cross-device usability and participant dashboard.
+
+### Acceptance Criteria
+- **AC-14.1** UI renders correctly on ≥ 3 breakpoints (≥ 1024, 768, 480 px).  
+- **AC-14.2** Participants can view assigned team and event details.  
+- **AC-14.3** Accessibility meets WCAG AA (contrast ≥ 4.5:1).  
+- **AC-14.4** Navigation completes common task flows within ≤ 3 clicks.
+
+---
