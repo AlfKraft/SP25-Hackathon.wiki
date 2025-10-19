@@ -242,3 +242,25 @@
 - **AC-14.4** Navigation completes common task flows within ≤ 3 clicks.
 
 ---
+
+# UC-15. Edit Participant Record
+**Primary Actor:** Organizer  
+**Related FRs:** FR-2, FR-9  
+**Goal:** Update participant details to keep records accurate.
+
+## Main Flow
+1. Organizer opens a participant’s detail view.  
+2. Organizer edits allowed fields (name, skills, motivation, contact info).  
+3. System validates inputs (e.g., email format, skill tags).  
+4. Organizer saves changes; system persists and confirms update.
+
+## Alternate Flows
+- **A1:** Validation error → field-level message shown.  
+- **A2:** Concurrency conflict → `EDIT_CONFLICT` prompt to reload latest version.
+
+## Acceptance Criteria
+- **AC-15.1** Editable fields limited to non-derived attributes (no primary key changes).  
+- **AC-15.2** Email uniqueness enforced across dataset.  
+- **AC-15.3** Changes logged with user ID, timestamp, and diff summary.  
+- **AC-15.4** Updates visible in search within ≤ 1 s after save.  
+- **AC-15.5** Unauthorized roles receive HTTP 403.
