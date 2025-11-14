@@ -264,3 +264,34 @@
 - **AC-15.3** Changes logged with user ID, timestamp, and diff summary.  
 - **AC-15.4** Updates visible in search within ≤ 1 s after save.  
 - **AC-15.5** Unauthorized roles receive HTTP 403.
+
+---
+
+# Hackathon managment
+
+# UC-16. Create & Configure Hackathon
+**Primary Actor:** Organizer  
+**Related FRs:** FR-1, FR-2, FR-4, FR-5, FR-6, FR-7, FR-8, FR-12, FR-14, FR-15, FR-16, FR-17  
+**Goal:** Create a new hackathon event with dates, configuration, and questionnaire so that participants and teams can be correctly scoped to the event.
+
+## Main Flow
+1. Organizer opens the "Create Hackathon" form.  
+2. Organizer enters event details (name, description, location, start date, end date).  
+3. Organizer configures options (requireApproval, allowTeamCreation, bannerUrl).  
+4. Organizer optionally defines a questionnaire (questions, types, options).  
+5. Organizer submits the form.  
+6. System validates all fields, dates, and the questionnaire JSON structure.  
+7. System creates a Hackathon with status **DRAFT**, generates a unique slug, and stores timestamps.  
+8. System returns Hackathon details (id, slug, status, configuration).
+
+## Alternate Flows
+- **A1:** Validation error (dates, structure, missing fields) → system returns field-level messages; no DB changes executed.  
+- **A2:** Slug collision due to similar event name → system automatically applies a numeric suffix (`-2`, `-3`, etc.).  
+- **A3:** Database insert failure → system rolls back transaction and returns `HAC_DB_FAIL`.
+
+## Acceptance Criteria
+- **AC-16.1** Hackathon is stored with fields: name, slug, description, location, dates, status, options, questionnaire (jsonb).  
+- **AC-16.2** Status initializes as **DRAFT**; invalid transitions (e.g., FINISHED with future endDate) are rejected.  
+- **AC-16.3** Questionnaire must be either `null` or a valid JSON object containing a `questions[]` array; invalid structures produce validation errors.  
+- **AC-16.4** API exposes endpoints to create, update, list, get-by-id, get-by-slug, and delete hackathons.  
+- **AC-16.5** Unit tests cover valid create/update flows, date validation errors, questionnaire validation errors, and invalid status transitions.
