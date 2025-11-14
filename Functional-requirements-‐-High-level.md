@@ -42,5 +42,5 @@ FR-15 (Must-have) – As a hackathon organizer, I want to import participant dat
 
 FR-16 (Could-have) – As a hackathon organizer, I want to export final team data to external services (e.g., Slack, email lists) so that communication can start instantly.
 
-
+FR-17 (Must-have) – As a hackathon organizer, I want to create and configure hackathon events (name, dates, location, questionnaire, and team rules) so that I can manage multiple hackathons and link participants and teams to the correct event.
 
