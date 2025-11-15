@@ -43,24 +43,33 @@
 
 # UC-3. Import Valid Participant Data
 **Primary Actor:** Organizer  
-**Related FRs:** FR-1, FR-2, FR-9  
-**Goal:** Persist validated participant data.
+**Related FRs:** FR-1, FR-2, FR-9, FR-17  
+**Goal:** Persist validated participant data and associate imported participants with a selected hackathon.
 
 ## Main Flow
-1. Organizer confirms import.  
-2. System inserts new participants; updates existing ones (email key).  
-3. System returns **Import Summary** (inserted/updated/skipped).
+1. Organizer confirms import and selects a target hackathon.  
+2. System loads preview rows from cache.  
+3. System validates each row; invalid rows are counted as skipped.  
+4. System deduplicates valid rows by email (latest row wins).  
+5. System checks for existing participants by email.  
+6. System inserts new participants or updates existing ones.  
+7. System links each inserted/updated participant to the selected hackathon.  
+8. System saves all changes in a single transaction.  
+9. System returns an Import Summary (inserted / updated / skipped / deduped).
 
 ## Alternate Flows
-- A1: DB error → rollback, `IMP_DB_FAIL`.  
-- A2: Duplicate emails → deduped (latest wins).
+- **A1:** Database error → all changes rolled back; return `IMP_DB_FAIL`.  
+- **A2:** Duplicate emails in the import → dedupe applied (latest wins).  
+- **A3:** Hackathon not found → import aborted with `IMP_HACKATHON_NOT_FOUND`.
 
 ## Acceptance Criteria
-- **AC-3.1** Summary lists `inserted`, `updated`, `skipped`, `deduped`.  
-- **AC-3.2** `skipped.csv` download contains row number + error codes.  
-- **AC-3.3** Transaction rolls back on any DB write error.  
-- **AC-3.4** Import of 5 000 rows completes ≤ 20 s.  
-- **AC-3.5** Encrypted storage verified (at-rest encryption active).
+- **AC-3.1** Summary lists inserted, updated, skipped, and deduped counts accurately.  
+- **AC-3.2** `skipped.csv` download includes row number + error codes.  
+- **AC-3.3** Entire import runs inside a transaction; any DB write error causes full rollback.  
+- **AC-3.4** Import of 5 000 rows completes in ≤ 20 seconds.  
+- **AC-3.5** Participant data is stored with at-rest encryption enabled.  
+- **AC-3.6** All successfully imported participants appear in the hackathon’s participant list.  
+- **AC-3.7** Linking participants to hackathon uses the join table without creating duplicates.  
 
 ---
 
