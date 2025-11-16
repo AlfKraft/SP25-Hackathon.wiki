@@ -44,3 +44,10 @@ FR-16 (Could-have) – As a hackathon organizer, I want to export final team dat
 
 FR-17 (Must-have) – As a hackathon organizer, I want to create and configure hackathon events (name, dates, location, questionnaire, and team rules) so that I can manage multiple hackathons and link participants and teams to the correct event.
 
+FR-18 (Must-have) – As a hackathon organizer, I want to create, configure, and edit participant questionnaires so that I can collect required information before team formation.
+
+FR-19 (Must-have) – As a participant, I want to fill out and submit my questionnaire so that the system can use my data for matching and team assignment.
+
+FR-20 (Should-have) – As a hackathon organizer, I want to view detailed team profiles (members, skills, motivations) and make manual adjustments so that team composition can be optimized.
+
+FR-21 (Should-have) – As a system administrator, I want audit logs of changes (e.g., participant edits, deletions, team changes) so that data operations are transparent and compliant with GDPR requirements.
