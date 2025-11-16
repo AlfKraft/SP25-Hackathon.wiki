@@ -1,26 +1,27 @@
+# 1. Performance & Scalability
 
-NFR-1 (Must-have) – As a hackathon organizer, I want to upload a participant database with up to 500 participants and have it processed within 10 seconds, so that the system can process registrations without manual re-entry.
-Measurement: Uploading a 500-row CSV-file, the hosted solution completes processing and displays a confirmation in less than 10 seconds.
+NFR-1 (Must-have) – Uploading and processing a 500-row CSV must complete within 10 seconds.  
+Measurement: The hosted solution processes a 500-row file and displays confirmation in <10s.
 
-NFR-2 (Must-have) - As a hackathon organiser, I want to complete the entire team formation process (upload, team parameter setting, draft teams saved) in under 15 minutes, without any outside help.
-Measurement: 2 out of 3 test users, who have not interacted with the system before complete the team formation process in under 15 minutes.
+NFR-5 (Should-have) – The system handles up to 3 concurrent organizers uploading 500-row CSV files, with processing time not exceeding 20 seconds.  
+Measurement: Load test with 3 parallel uploads averages <20s processing time.
 
-NFR-3 (Should-have) - As a hackathon organiser, I want the web app to function on the latest stable releases of Chrome and Firefox, so that I can use my preffered browser.
-Measurement: Automated cypress tests for UC-1 and UC-2 pass on both Chrome and Firefox.
+NFR-6 (Should-have) – Filtering up to 500 participants must complete in under 2 seconds.  
+Measurement: Dynamic filtering response time <2s in UI for 500 participants.
 
-NFR-4 (Could-have) - As a hackathon organiser with visual impairments, I want the interface to still be usable, so that I can navigate it using screen readers.
-Measurement: Lighthouse gives a accessibility score of at least 80.
+# 2. Usability & User Experience
 
-NFR-5 (Should-have) - As a platform administrator, I want the system to handle up to 3 concurrent hackathon organisers uploading participant data simultaneously without having the system slow down more than 100%.
-Measurement: Load testing with 3 concurrent users, a 500 line CSV-file is processed in an average of less than 20 seconds.
+NFR-2 (Must-have) – A new organizer must be able to complete the full team formation workflow within 15 minutes without assistance.  
+Measurement: 2/3 untrained testers complete upload → configuration → draft teams in <15 minutes.
 
-NFR-6 (Should-have) - As a hackathon organiser, I want filtering of hackathon participants to feel snappy and fast.
-Measurement: Filtering up to 500 participants takes less than 2 seconds.
+NFR-4 (Could-have) – The interface must remain usable for organizers with visual impairments, supporting screen readers.  
+Measurement: Lighthouse accessibility score ≥80.
 
-NFR-7 (Could-have) - As a hackathon organiser, I want my login session to remain active for at least 30 minutes of inactivity, so that I don't lose my work if I step away temporarily.
-Measurement: Leaving the page open for 30 minutes and then continuing use works.
+NFR-7 (Could-have) – User login session must remain active after 30 minutes of inactivity.  
+Measurement: User resumes activity after 30 minutes without re-authentication.
 
-Initial architecture:
+# 3. Compatibility & Cross-Browser Support
 
-Frontend: React
-Backend: Spring
+NFR-3 (Should-have) – The web app must work on latest stable Chrome and Firefox releases.  
+Measurement: Automated Cypress tests for UC-1 and UC-2 pass on Chrome & Firefox.
+
