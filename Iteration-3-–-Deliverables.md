@@ -1,23 +1,7 @@
 # Iteration 3 – Deliverables
 
 ## 1. Customer Feedback Summary
-**Customer:**  
-**Meeting date:**  
-**Link to working version provided:**  
 
-### What customer tested:
-- 
-
-### Feedback received:
-- 
-
-### Changes applied based on feedback:
-- 
-
-### Requirement updates from feedback:
-- 
-
----
 
 ## 2. Application Functionality
 
