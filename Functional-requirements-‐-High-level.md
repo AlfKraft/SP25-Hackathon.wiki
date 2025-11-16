@@ -12,8 +12,6 @@ FR-11 (Must-have) – Participants can request full data deletion (“right to b
 
 FR-9 (Must-have) – All personal data stored securely & encrypted.
 
-FR-21 (Should-have) – Audit logs of changes for transparency & GDPR compliance.
-
 # 2. Hackathon Event Management
 
 FR-17 (Must-have) – Create and configure hackathon events (name, dates, location, questionnaire, team rules).
