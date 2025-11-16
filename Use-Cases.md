@@ -304,3 +304,115 @@
 - **AC-16.3** Questionnaire must be either `null` or a valid JSON object containing a `questions[]` array; invalid structures produce validation errors.  
 - **AC-16.4** API exposes endpoints to create, update, list, get-by-id, get-by-slug, and delete hackathons.  
 - **AC-16.5** Unit tests cover valid create/update flows, date validation errors, questionnaire validation errors, and invalid status transitions.
+
+
+
+# UC-17. Create or Edit Questionnaire
+**Primary Actor:** Organizer  
+**Related FRs:** FR-18, FR-17  
+**Goal:** Allow the organizer to create, configure, and edit the questionnaire used for participant data collection.
+
+## Main Flow
+1. Organizer opens Questionnaire Editor for a selected hackathon.
+2. Organizer adds, removes, or edits questions (text, multiple-choice, scale, dropdown).
+3. Organizer sets required/optional flags.
+4. Organizer saves changes.
+5. System validates the JSON structure and updates the questionnaire.
+
+## Alternate Flows
+- A1: Invalid question structure → field-level errors.
+- A2: Questionnaire locked due to event state → return `QNR_LOCKED`.
+- A3: Concurrent edit → `EDIT_CONFLICT`.
+
+## Acceptance Criteria
+- **AC-17.1** Questionnaire stored as valid JSON (`questions[]`, types, options).
+- **AC-17.2** Editor prevents saving invalid structures.
+- **AC-17.3** Save operation versioned (timestamp + editor ID).
+- **AC-17.4** Questionnaire can only be edited when hackathon status = DRAFT.
+- **AC-17.5** All changes logged in audit trail.
+
+---
+
+# UC-18. Submit Questionnaire Answers
+**Primary Actor:** Participant  
+**Related FRs:** FR-19  
+**Goal:** Participant fills and submits their questionnaire, enabling the system to use their data for matching.
+
+## Main Flow
+1. Participant opens the questionnaire for their hackathon.
+2. Participant fills out all required fields.
+3. Participant submits the form.
+4. System validates inputs.
+5. System stores answers linked to participant + hackathon.
+
+## Alternate Flows
+- A1: Required field missing → inline validation.
+- A2: Questionnaire not yet published → `QNR_NOT_AVAILABLE`.
+- A3: Participant tries to resubmit → system shows existing answers.
+
+## Acceptance Criteria
+- **AC-18.1** Submission validates required questions.
+- **AC-18.2** User can save draft + submit final.
+- **AC-18.3** Data stored under participant + hackathon.
+- **AC-18.4** System prevents multiple final submissions.
+- **AC-18.5** Submission appears in organizer’s participant detail page.
+
+---
+
+# UC-19. View & Manage Team Profile
+**Primary Actor:** Organizer  
+**Related FRs:** FR-20, FR-4, FR-5, FR-6  
+**Goal:** Organizer reviews detailed team information and refines team composition manually.
+
+## Main Flow
+1. Organizer opens a team profile.
+2. System displays:
+   - Member list
+   - Skills summary
+   - Motivation summary
+   - TeamScore (Skills %, Motivation %, Total)
+3. Organizer optionally reassigns participants.
+4. System updates TeamScore live.
+5. Organizer saves changes as a snapshot.
+
+## Alternate Flows
+- A1: Team not found → `TEAM_NOT_FOUND`.
+- A2: Invalid reassignment → blocked with message.
+- A3: Concurrent update → reload prompt.
+
+## Acceptance Criteria
+- **AC-19.1** Team profile shows member list + aggregates (skill counts, motivation dist).
+- **AC-19.2** Movement between teams updates scores within 1 second.
+- **AC-19.3** Snapshot saved with ID, timestamp, and comparison metadata.
+- **AC-19.4** Unauthorized user → 403.
+- **AC-19.5** All changes appear in audit logs.
+
+---
+
+# UC-20. View Audit Trail
+**Primary Actor:** Admin / Organizer  
+**Related FRs:** FR-21, FR-9, FR-3, FR-11  
+**Goal:** View logs of key operations (participant edits, deletions, team changes).
+
+## Main Flow
+1. User opens the Audit Log page.
+2. System displays entries with:
+   - actorId
+   - timestamp
+   - entity type (participant, team, questionnaire, hackathon)
+   - action (UPDATE, DELETE, CREATE)
+   - diff summary or payload summary
+3. User filters by operation type/date/entity.
+
+## Alternate Flows
+- A1: No permission → 403.
+- A2: Log retrieval failure → `LOG_FETCH_FAIL`.
+
+## Acceptance Criteria
+- **AC-20.1** Logs stored with timestamp precision ≤ 1 second.
+- **AC-20.2** Each entry includes actor ID and hashed participant email when relevant.
+- **AC-20.3** Filters: actor, entity, date range, type.
+- **AC-20.4** Export available as CSV.
+- **AC-20.5** Sensitive data masked in logs (email → hash).
+
+---
