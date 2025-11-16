@@ -47,19 +47,20 @@
 ## 3. Continuous Integration (CI/CD)
 
 ### CI/CD Pipeline:
-**Repository:**  
-**Pipeline link:**  
-**Deployed environment:**  
+**Repository: https://github.com/AlfKraft/SP25-Hackathon**  
+**Pipeline link: https://github.com/AlfKraft/SP25-Hackathon/blob/develop/.github/workflows/deploy-be.yml**  
+**Deployed environment: Backend: http://ec2-13-60-173-183.eu-north-1.compute.amazonaws.com**  
 
 ### CI actions performed:
-- [ ] Build  
-- [ ] Tests executed  
-- [ ] Artifact / JAR generated  
-- [ ] Deployed to server  
-- [ ] Automated on push  
+- [x] Build  
+- [x] Tests executed  
+- [x] Artifact / JAR generated  
+- [x] Deployed to server  
+- [x] Automated on push  
 
 ### Evidence (screenshots/links):
--  
+- https://vercel.com/alfreds-projects-39595e7a/~/deployments
+- https://github.com/AlfKraft/SP25-Hackathon/actions
 
 ---
 
