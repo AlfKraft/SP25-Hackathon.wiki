@@ -81,10 +81,25 @@
 
 ## 4. Testing
 
-### Unit Tests (minimum 2 core functions)
-- Test 1:  
-- Test 2:  
-(Unit test report / coverage screenshots)
+### Controller Tests
+- AdminHackathonControllerTest  
+- HackathonControllerTest  
+- QuestionnaireAdminControllerTest  
+- QuestionnaireControllerTest  
+
+### Service Tests
+- HackathonAdminServiceTest  
+- HackathonServiceTest  
+- QuestionnaireServiceTest  
+
+
+## 2. Importing Module
+
+### Controller Tests
+- UploadControllerTest  
+
+### Service Tests
+- UploadServiceTest  
 
 ### E2E Tests (minimum 2 core use cases)
 - Use Case 1:  
