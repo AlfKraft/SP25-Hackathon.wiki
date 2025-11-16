@@ -63,5 +63,3 @@ Meetings were mainly used to clarify requirements, confirm proposed solutions, a
 
 ---
 
-# Summary
-Across these meetings, the team frequently checked requirements, confirmed details of user flows, and validated proposed solutions with the customer. The discussions focused on clarifying how features should behave rather than formal iteration reviews.
