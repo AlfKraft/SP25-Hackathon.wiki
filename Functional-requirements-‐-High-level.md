@@ -1,53 +1,53 @@
-# Participant Data Management
+# 1. Participant Data Management & GDPR Compliance
 
-FR-1 (Must-have) – As a hackathon organizer, I want to securely upload a participant database (e.g., CSV/Excel) so that the system can process registrations without manual re-entry.
+FR-1 (Must-have) – Securely upload a participant database (CSV/Excel).
 
-FR-2 (Must-have) – As a hackathon organizer, I want to edit, search, and filter participant records so that I can keep data accurate and quickly find specific participants.
+FR-2 (Must-have) – Edit, search, and filter participant records.
 
-FR-3 (Must-have) – As a hackathon organizer, I want to delete participant data on request so that I comply with GDPR “right to erasure” requirements.
+FR-3 (Must-have) – Delete participant data on request (“right to erasure”).
 
-# Team Formation & Matching
+FR-10 (Must-have) – Participants can request and receive a copy of their stored data (“right of access”).
 
-FR-4 (Must-have) – As a hackathon organizer, I want the system to automatically group participants by their entrepreneurial motivation and skills so that the teams are more likely to continue as startups.
+FR-11 (Must-have) – Participants can request full data deletion (“right to be forgotten”).
 
-FR-5 (Must-have) – As a hackathon organizer, I want to manually adjust automatically generated teams through a highly visual “lego block” interface so that I can fine-tune team composition.
+FR-9 (Must-have) – All personal data stored securely & encrypted.
 
-FR-6 (Should-have) – As a hackathon organizer, I want to view system suggestions ranked by motivation/skills match so that I can quickly evaluate alternatives.
+FR-21 (Should-have) – Audit logs of changes for transparency & GDPR compliance.
 
-# User Guidance & Hackathon Support
+# 2. Hackathon Event Management
 
-FR-7 (Must-have) – As a hackathon organizer, I want a built-in guideline page explaining how to run an effective hackathon so that new organizers can quickly learn best practices.
+FR-17 (Must-have) – Create and configure hackathon events (name, dates, location, questionnaire, team rules).
 
-FR-8 (Should-have) – As a hackathon organizer, I want to receive automatic reminders for key hackathon milestones (e.g., team finalization) so that I stay on schedule.
+FR-18 (Must-have) – Create, configure, and edit participant questionnaires.
 
-# Security & Compliance
+FR-19 (Must-have) – Participants can fill and submit questionnaires.
 
-FR-9 (Must-have) – As a system administrator, I want all personal data to be stored securely and encrypted so that the platform complies with GDPR and protects user privacy.
+# 3. Team Formation & Optimization
 
-FR-10 (Must-have) – As a participant, I want to request and receive a copy of my stored data so that I can review what is kept about me (GDPR “right of access”).
+FR-4 (Must-have) – Automatically group participants by skills & motivation.
 
-FR-11 (Must-have) – As a participant, I want to request full data deletion so that my information can be permanently removed (GDPR “right to be forgotten”).
+FR-5 (Must-have) – Manually adjust auto-generated teams via a visual interface.
 
-# Access & Usability
+FR-6 (Should-have) – View system suggestions ranked by match score.
 
-FR-12 (Must-have) – As a hackathon organizer, I want a responsive web interface so that I can use the system on desktop, tablet, or mobile devices.
+FR-20 (Should-have) – View detailed team profiles and manually refine teams.
 
-FR-13 (Should-have) – As a hackathon organizer, I want to configure role-based access rights (e.g., organizer, co-organizer, participant) to ensure that each user has appropriate permissions and that task delegation remains secure.
+# 4. User Guidance, Access Control & Usability
 
-FR-14 (Could-have) – As a hackathon participant, I want a personal dashboard where I can view all relevant event and team information so that I can prepare effectively and connect with my teammates in advance.
+FR-7 (Must-have) – Built-in guideline page explaining how to run an effective hackathon.
 
-# Integration & Extensibility
+FR-12 (Must-have) – Responsive web interface for desktop, tablet, and mobile.
 
-FR-15 (Must-have) – As a hackathon organizer, I want to import participant data directly from popular registration tools (e.g., Google Forms, Typeform) so that I don’t need to export and reformat files.
+FR-13 (Should-have) – Role-based access rights (organizer, co-organizer, participant).
 
-FR-16 (Could-have) – As a hackathon organizer, I want to export final team data to external services (e.g., Slack, email lists) so that communication can start instantly.
+FR-14 (Could-have) – Participant dashboard with event and team information.
 
-FR-17 (Must-have) – As a hackathon organizer, I want to create and configure hackathon events (name, dates, location, questionnaire, and team rules) so that I can manage multiple hackathons and link participants and teams to the correct event.
+FR-8 (Should-have) – Automatic reminders for key hackathon milestones.
 
-FR-18 (Must-have) – As a hackathon organizer, I want to create, configure, and edit participant questionnaires so that I can collect required information before team formation.
+# 5. Integration & Extensibility
 
-FR-19 (Must-have) – As a participant, I want to fill out and submit my questionnaire so that the system can use my data for matching and team assignment.
+FR-15 (Must-have) – Import participant data from tools like Google Forms / Typeform.
 
-FR-20 (Should-have) – As a hackathon organizer, I want to view detailed team profiles (members, skills, motivations) and make manual adjustments so that team composition can be optimized.
+FR-16 (Could-have) – Export final team data to external services (Slack, email lists).
 
-FR-21 (Should-have) – As a system administrator, I want audit logs of changes (e.g., participant edits, deletions, team changes) so that data operations are transparent and compliant with GDPR requirements.
+
