@@ -25,22 +25,22 @@
 - [x] UC-1:  
 - [x] UC-2:  
 - [x] UC-3:  
-- [] UC-4: 
-- [] UC-5: 
+- [ ] UC-4: 
+- [ ] UC-5: 
 - [x] UC-6: 
-- [] UC-7: 
+- [ ] UC-7: 
 - [x] UC-8:
-- [] UC-9: 
-- [] UC-10: 
-- [] UC-11: 
-- [] UC-12:  
-- [] UC-13: 
+- [ ] UC-9: 
+- [ ] UC-10: 
+- [ ] UC-11: 
+- [ ] UC-12:  
+- [ ] UC-13: 
 - [x] UC-14:
-- [] UC-15:
+- [ ] UC-15:
 - [x] UC-16
 - [x] UC-17
 - [x] UC-18
-- [] UC-19
+- [ ] UC-19
 
 ### Functionality status:
 - Working features:
