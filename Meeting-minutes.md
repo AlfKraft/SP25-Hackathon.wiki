@@ -53,13 +53,5 @@ Meetings were mainly used to clarify requirements, confirm proposed solutions, a
 **Type:** Online discussion  
 **Summary:** Clarified expected formats for exporting teams and members.
 
-## 03.11.2025
-**Type:** Online discussion  
-**Summary:** Discussed testing expectations and basic E2E test coverage.
-
-## 16.11.2025
-**Type:** Online discussion  
-**Summary:** General clarification session to ensure implementation matches customer expectations going forward.
-
 ---
 
