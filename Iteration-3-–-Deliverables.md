@@ -96,71 +96,35 @@
 ## 5. Requirements Documentation
 
 ### All requirements identified:
-- Yes / No
-
-### Requirements pages (links):
-- FR-1:  
-- FR-2:  
-- FR-3:  
--  
-
-### UI prototypes for UI requirements:
-- Link(s):  
+- Yes
 
 ### Final form confirmation:
-- All requirements finalized? Yes/No  
-- Changes from iteration 2:  
+- All requirements finalized? No  
 
 ---
 
 ## 6. Scope for Final Iteration (Iteration 4)
 
 ### Deliverables planned:
--  
-
-### Tasks created & assigned:
-| Task | Assignee | Deadline | Link |
-|------|----------|----------|------|
-|      |          |          |      |
-|      |          |          |      |
-
----
-
-## 7. Release Notes (Iteration 3)
-
-### Added:
--  
-
-### Modified:
--  
-
-### Fixed bugs:
--  
-
-### Known issues:
--  
-
----
+- Implement role-based access control (organizer, co-organizer, participant, admin).  
+- Add audit logging for key operations (participant edits, deletions, team adjustments, questionnaire edits).  
+- Complete frontend UI for questionnaire answering and questionnaire management.  
+- Add participant-facing dashboard (event details, team assignment).  
+- Add export improvements (clean CSV export, formatting consistency).  
+- Implement milestone reminders (email or in-app notifications).  
+- Improve team generation logic (edge cases, stability, balancing).  
+- Add missing E2E tests covering new UI flows.  
+- Address remaining NFRs: performance tuning for filtering, browser support, accessibility evaluation.  
+- Prepare final documentation: release notes v0.4.0, meeting log, requirements updates. 
 
 ## 8. Project Management Proof
 
 ### Version Control:
-- Frequent commits: Yes/No  
-- Commits linked to issues: Yes/No  
-- Release tagged: Yes/No (Tag: v0.3.0 or similar)
+- Frequent commits:
+https://github.com/AlfKraft/SP25-Hackathon/commits/develop/
+https://github.com/AlfKraft/SP25-Hackathon/commits/front
+- Commits linked to issues: Yes 
 
 ### Requirements updated in wiki:
-- Yes / No  
-- Link:  
+- Yes
 
-### Issue tracker use:
-- All issues up to date?  
-- New issues added?  
-- All issues assigned?  
-
----
-
-# Attachments
-- Screenshots  
-- Links  
-- Additional notes  
