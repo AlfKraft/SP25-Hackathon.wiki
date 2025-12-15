@@ -36,6 +36,9 @@ _● Collaboration and communication within the team and with the customer_
 _● Time management (incl. estimation) skills_  
 
 # Customer’s opinion
+
+The plan with the website is to test in a real live hackathon as a part of case study for the PhD of the client. The results of the study will be analyzed to write an academic journal.
+
 _● Present your customer’s opinion about what their plans are regarding the product_
 _after the course finishes (you may ask your customer to send you a relevant_
 _e-mail)_  
