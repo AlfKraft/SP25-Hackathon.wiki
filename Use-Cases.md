@@ -188,18 +188,6 @@
 
 ---
 
-# UC-10. Receive Automatic Milestone Reminders
-**Primary Actor:** Organizer  
-**Related FRs:** FR-8  
-**Goal:** Stay on schedule with event milestones.
-
-## Acceptance Criteria
-- **AC-10.1** Organizer can define key dates (start, team freeze, demo day).  
-- **AC-10.2** System sends email or dashboard alerts at configurable intervals.  
-- **AC-10.3** Notification history logged per user.
-
----
-
 # Security, Access & Integration
 
 # UC-11. Manage User Roles and Permissions
