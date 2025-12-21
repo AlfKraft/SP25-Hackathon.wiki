@@ -69,18 +69,92 @@
 
 ## 4. Testing
 
+### Overview
+Core backend functionalities are covered with **unit and integration-level tests** at both controller and service layers.  
+Tests focus on validating business logic, request handling, validation rules, and error scenarios for all critical modules.
+
+---
+
 ### 1. Hackathon Module
 
 #### Controller Tests
-- AdminHackathonControllerTest
-- HackathonControllerTest
-- QuestionnaireAdminControllerTest
-- QuestionnaireControllerTest
+- `AdminHackathonControllerTest`
+- `HackathonControllerTest`
+- `QuestionnaireAdminControllerTest`
+- `QuestionnaireControllerTest`
+
+These tests verify:
+- Request validation
+- Correct HTTP responses
+- Access to core hackathon and questionnaire endpoints
+- Error handling for invalid inputs and states
 
 #### Service Tests
-- HackathonAdminServiceTest
-- HackathonServiceTest
-- QuestionnaireServiceTest
+- `HackathonAdminServiceTest`
+- `HackathonServiceTest`
+- `QuestionnaireServiceTest`
+- `QuestionnaireAnswerResolverTest`
+
+These tests verify:
+- Hackathon lifecycle rules and validation
+- Questionnaire structure validation and persistence
+- Correct processing of questionnaire answers
+- Business logic independent of the web layer
+
+---
+
+### 2. Participant Module
+
+#### Controller Tests
+- `ParticipantControllerTest`
+
+#### Service Tests
+- `ParticipantServiceTest`
+
+These tests verify:
+- Participant CRUD operations
+- Search and filtering logic
+- Data validation and update behavior
+
+---
+
+### 3. Importing Module
+
+#### Controller Tests
+- `UploadControllerTest`
+
+#### Service Tests
+- `UploadServiceTest`
+
+These tests verify:
+- CSV/XLSX validation logic
+- Header mapping and error detection
+- Import summary correctness
+- Transactional behavior and rollback on failure
+
+---
+
+### 4. Team Module
+
+#### Controller Tests
+- `TeamControllerTest`
+
+#### Service Tests
+- `TeamServiceTest`
+
+These tests verify:
+- Automatic team generation logic
+- Manual team adjustments
+- Score calculations and constraints
+
+---
+
+### Summary
+- All **core backend functionalities** are covered with unit tests.
+- Tests are organized per feature module and follow a consistent structure.
+- Automated tests validate both **API behavior** and **business logic correctness**.
+- End-to-end testing was performed manually as part of acceptance testing.
+
 
 ---
 
