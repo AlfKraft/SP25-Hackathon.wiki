@@ -1,0 +1,161 @@
+## 2. Application Functionality (Iteration 4)
+
+### Core use cases implemented:
+- [x] UC-1: Validate Upload File (Pre-Processing)
+- [x] UC-2: Map Unrecognized Headers
+- [x] UC-3: Import Valid Participant Data
+- [x] UC-4: Search and Filter Participants
+- [x] UC-5: Export or Erase Personal Data (GDPR)
+- [x] UC-6: Configure and Generate Teams (Automatic Formation)
+- [x] UC-7: Manually Adjust Teams (Visual Interface)
+- [x] UC-8: View and Compare Team Suggestions
+- [x] UC-9: View Organizer Guidelines Page
+- [x] UC-11: Manage User Roles and Permissions
+- [x] UC-12: Import Participant Data from External Tools
+- [x] UC-13: Export Final Teams to Communication Tools
+- [x] UC-14: Access Responsive Web Interface
+- [x] UC-15: Edit Participant Record
+- [x] UC-16: Create & Configure Hackathon
+- [x] UC-17: Create or Edit Questionnaire
+- [x] UC-18: Submit Questionnaire Answers
+- [x] UC-19: View & Manage Team Profile
+
+### Functionality status:
+- **Working features:**
+  - End-to-end participant import with validation, header mapping, and deduplication
+  - Hackathon creation and configuration with lifecycle control (DRAFT state)
+  - Questionnaire editor and participant submission flow
+  - Automatic team generation with scoring and manual adjustment via drag-and-drop
+  - Participant search, filtering, and GDPR-related data operations
+  - Role-based access control and responsive UI across devices
+
+- **Known bugs (must not block testing):**
+  - Minor UI edge cases documented in issue tracker
+  - Non-blocking visual inconsistencies under rare conditions
+
+### Release notes match functionality:
+- **Yes**
+
+### Accessibility & UX:
+- Users can perform tasks without guidance: **Yes**
+- Notes:
+  - Untrained users completed core organizer workflows within defined time limits
+  - Accessibility verified using automated tooling (Lighthouse)
+
+---
+
+## 3. Continuous Integration (CI/CD)
+
+### CI/CD Pipeline:
+**Repository:** https://github.com/AlfKraft/SP25-Hackathon  
+**Pipelines:** GitHub Actions (build, test, deploy)  
+**Deployed environments:**  
+- Backend: AWS EC2 (Spring Boot)
+- Frontend: Vercel
+
+### CI actions performed:
+- [x] Build
+- [x] Backend unit tests executed
+- [x] Frontend build verification
+- [x] Artifacts generated
+- [x] Automated deployment
+- [x] Runs on clean environments
+
+### Evidence:
+- GitHub Actions run history
+- Deployment URLs and logs
+
+---
+
+## 4. Testing
+
+### 1. Hackathon Module
+
+#### Controller Tests
+- AdminHackathonControllerTest
+- HackathonControllerTest
+- QuestionnaireAdminControllerTest
+- QuestionnaireControllerTest
+
+#### Service Tests
+- HackathonAdminServiceTest
+- HackathonServiceTest
+- QuestionnaireServiceTest
+
+---
+
+### 2. Importing Module
+
+#### Controller Tests
+- UploadControllerTest
+
+#### Service Tests
+- UploadServiceTest
+
+---
+
+### E2E Tests (minimum 2 core use cases)
+- UC-1: Validate Upload File (Pre-Processing)
+- UC-6: Configure and Generate Teams
+
+(E2E test execution evidence attached)
+
+---
+
+## 5. Requirements Documentation
+
+### All requirements identified:
+- **Yes**
+
+### Final form confirmation:
+- All requirements finalized: **Yes**
+
+### Coverage:
+- Functional Requirements (FR-1 … FR-20)
+- Non-Functional Requirements (Performance, Usability, Compatibility)
+- Traceability between UC ↔ FR ↔ NFR documented
+
+---
+
+## 6. Non-Functional Requirements Verification
+
+### Performance & Scalability
+- **NFR-1 (Must-have):** Uploading and processing a 500-row CSV completes within 10 seconds  
+- **NFR-5 (Should-have):** 3 concurrent uploads of 500-row files complete within 20 seconds  
+- **NFR-6 (Should-have):** Filtering up to 500 participants completes in under 2 seconds  
+
+### Usability & User Experience
+- **NFR-2 (Must-have):** New organizer completes full workflow within 15 minutes without assistance  
+- **NFR-4 (Could-have):** Interface usable with screen readers (Lighthouse ≥ 80)  
+- **NFR-7 (Could-have):** User session remains active after 30 minutes of inactivity  
+
+### Compatibility & Cross-Browser Support
+- **NFR-3 (Should-have):** Application verified on latest Chrome and Firefox versions  
+
+---
+
+## 7. Release Notes
+
+- **Release version:** v0.4.0
+- **Added:**
+  - Full questionnaire lifecycle (creation, editing, submission)
+  - Automatic and manual team formation engine
+  - Role-based access control
+- **Fixed:**
+  - Import validation edge cases
+  - UI consistency issues
+- **Known issues:**
+  - Minor non-blocking UI edge cases documented in issue tracker
+
+---
+
+## 8. Project Management Proof
+
+### Version Control:
+- Frequent commits:
+  - https://github.com/AlfKraft/SP25-Hackathon/commits/develop
+  - https://github.com/AlfKraft/SP25-Hackathon/commits/front
+- Commits linked to issues: **Yes**
+
+### Requirements updated in wiki:
+- **Yes**
