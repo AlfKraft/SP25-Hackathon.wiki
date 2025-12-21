@@ -93,18 +93,67 @@ The `main` branch contained only UI at the time of the review.
 ### CI/CD Visibility
 **Review finding:** CI/CD and testing not observed.
 
-**Response:**  
-CI/CD pipelines and automated tests are configured to run on the `develop`.
+## 3. Peer Review Response
+
+Below we address the points raised in the peer review and clarify the project state at the time of evaluation.
+
 ---
 
-## 4. Resolution
+### Backend Implementation
+**Review finding:** No backend code present.
 
-- The peer review feedback was analyzed.
-- Documentation, ignored files, and branch clarity issues were addressed.
-- All raised points are either resolved or explained.
-- A full peer review response has been provided.
+**Response:**  
+The backend is fully implemented and tested in the `develop` branch, including participant import, hackathon management, questionnaire lifecycle, and team generation.  
+At the time of the review, the `main` branch intentionally contained only the project structure and was not yet merged with the completed backend implementation. The `main` branch was therefore not representative of the current functional state of the system.
 
-Unfortunately, the reviewers did not contact me directly regarding any issues, and I received the peer review only a few hours before the response deadline.
-If needed, the project can be re-evaluated using the `main` branch, which is now up-to-date
+---
+
+### `.idea` Directory Committed
+**Review finding:** `.idea` directory should not be committed.
+
+**Response:**  
+This is a valid observation. The `.idea` directory was committed unintentionally. This has since been addressed by updating the `.gitignore` configuration, and the directory will not be included in the final release.
+
+---
+
+### Missing README / Installation Documentation
+**Review finding:** No root README or installation guide.
+
+**Response:**  
+At the time of the review, a root-level README was missing from the `main` branch. A complete README has since been added, describing prerequisites, setup steps, and how to run the application in a development environment.
+
+---
+
+### Acceptance Test Failures (AT-02, AT-04, AT-05, AT-06, AT-07, AT-08)
+**Review finding:** Multiple core features failed or were non-functional.
+
+**Response:**  
+The reported failures are related to backend-dependent functionality that was not present in the reviewed branch. These features are fully implemented, integrated, and tested in the `develop` branch, including:
+- CSV/XLSX validation and participant import
+- Search and filtering functionality
+- Automatic team generation
+- Hackathon creation and validation flows
+
+At the time of review, the `main` branch primarily exposed frontend components without backend connectivity.
+
+---
+
+### CI/CD Visibility
+**Review finding:** CI/CD and testing were not observed.
+
+**Response:**  
+CI/CD pipelines and automated tests are configured and actively used on the `develop` branch. The pipelines were intentionally not enabled on `main` until the final merge to ensure stability of the release branch.
+
+---
+
+## 4. Resolution and Final Notes
+
+- The peer review feedback was carefully analyzed.
+- Documentation, repository hygiene issues, and branch clarity concerns have been addressed.
+- All raised points are either resolved or explained by the project’s branching strategy.
+
+The reviewers did not raise issues directly during development, and the peer review was received only a few hours before the response deadline. Nevertheless, all feedback has been addressed thoroughly in this response.
+
+If required, the project can now be re-evaluated using the **updated `main` branch**, which reflects the completed implementation.
 
 
