@@ -180,6 +180,50 @@ The core use cases were **tested manually by the client** during acceptance test
 - The results of these tests were reviewed and confirmed by the client.
 
 ---
+## Internal Acceptance Testing
+
+In addition to automated unit and integration tests, **internal acceptance testing** was conducted to identify issues that may not be detected by automated testing alone - UI behavior, end-to-end flow, and user interaction issues.
+
+Manual verification was performed prior to the release locally and after that in production. 
+### Covered Use Cases
+
+The following use cases were verified through internal manual acceptance testing:
+
+- **UC-1: Validate Upload File (Pre-Processing)**  
+  Verified file type validation, header detection, error reporting, and validation feedback in the UI.
+
+- **UC-2: Map Unrecognized Headers**  
+  Verified manual header mapping, re-validation behavior, and import enablement logic.
+
+- **UC-3: Import Valid Participant Data**  
+  Verified successful import, deduplication behavior, rollback on failure, and import summary correctness.
+
+- **UC-4: Search and Filter Participants**  
+  Verified search behavior, motivation and skill filtering, and UI responsiveness.
+
+- **UC-6: Configure and Generate Teams (Automatic Formation)**  
+  Verified team generation, score calculation, performance, and handling of insufficient participant cases.
+
+- **UC-7: Manually Adjust Teams (Visual Interface)**  
+  Verified drag-and-drop reassignment, live score recalculation, and snapshot saving.
+
+- **UC-8: View and Compare Team Suggestions**  
+  Verified snapshot listing, comparison view, and data consistency across drafts.
+
+- **UC-16: Create & Configure Hackathon**  
+  Verified form validation, lifecycle rules, and correct persistence of hackathon configuration.
+
+- **UC-17: Create or Edit Questionnaire**  
+  Verified questionnaire creation, editing, validation, and save restrictions based on hackathon status.
+
+- **UC-18: Submit Questionnaire Answers**  
+  Verified participant submission flow, required field validation, and prevention of duplicate final submissions.
+
+### Notes
+- Internal acceptance testing was performed by the developer and the client.
+- Testing focused on **end-to-end behavior**, UI interactions, and system consistency.
+
+---
 
 ## 5. Requirements Documentation
 
