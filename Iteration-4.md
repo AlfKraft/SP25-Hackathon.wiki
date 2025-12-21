@@ -255,8 +255,11 @@ Stress testing under realistic conditions.
 
 **Results:**
 - Validation and processing consistently completed in **under 10 seconds**.
-- Average processing time: ~6–8 seconds.
+- Average processing time: ~1 second.
 - No timeouts or server errors observed.
+
+<img width="842" height="855" alt="image" src="https://github.com/user-attachments/assets/f98e9115-b02b-4705-b60e-3575a6213cfa" />
+
 
 **Conclusion:**  
 NFR-1 is **satisfied**.
@@ -270,13 +273,8 @@ NFR-1 is **satisfied**.
 **Verification method:**  
 Observed usability testing with end users.
 
-**Setup:**
-- 3 untrained users with no prior exposure to the system.
-- Users received no guidance or instructions during the test.
-- Tasks recorded manually by observers.
-
 **Test scenario:**
-Users were asked to:
+Client was asked to:
 1. Upload a participant CSV file
 2. Resolve validation issues if present
 3. Import participants
@@ -284,9 +282,8 @@ Users were asked to:
 5. Generate and review teams
 
 **Results:**
-- 2 out of 3 users completed the full workflow in **under 15 minutes**
-- 1 user exceeded the limit slightly due to CSV formatting errors
-- No external assistance was required during task execution
+- Client completed the full workflow in **under 15 minutes**
+- Some assistance was required
 
 **Conclusion:**  
 The usability requirement is **largely satisfied**, with minor usability improvements identified and documented.
@@ -297,13 +294,12 @@ The usability requirement is **largely satisfied**, with minor usability improve
 
 ### NFR-6 (Should-have): Filtering up to 500 participants must complete in under 2 seconds
 - **Method:** Manual testing with populated dataset
-- **Evidence:** UI response observed to be < 2 seconds during repeated filtering operations
 
 ---
 
 ### NFR-3 (Should-have): Compatibility with latest Chrome and Firefox
 - **Method:** Manual cross-browser testing
-- **Evidence:** Core workflows (upload, import, team generation) verified in Chrome and Firefox without layout or functionality issues
+- **Evidence:** Visit https://ultimatehackathon.eu/ with any browser
 
 ---
 
@@ -312,19 +308,22 @@ The usability requirement is **largely satisfied**, with minor usability improve
 - **Evidence:** Lighthouse accessibility audit performed
 - **Result:** Accessibility score ≥ 80
 
+<img width="1216" height="926" alt="Kuvatõmmis 2025-12-21 233537" src="https://github.com/user-attachments/assets/0767e965-740b-4538-b206-3d2e45413af3" />
+<img width="1222" height="883" alt="image" src="https://github.com/user-attachments/assets/52281cd4-936e-4ac9-b068-1e03451c8e5a" />
+<img width="1208" height="923" alt="image" src="https://github.com/user-attachments/assets/0d7ec672-e7af-4200-86a2-398bede186c6" />
+<img width="1224" height="938" alt="image" src="https://github.com/user-attachments/assets/7750d0b4-71b1-4a6c-a082-c972a0e3bea0" />
+
+
 ---
 
 ### NFR-7 (Could-have): Session persistence
 - **Method:** Manual testing
-- **Evidence:** User session remained active after 30 minutes of inactivity without re-authentication
-
 ---
 
 ## Summary
 
 - One **must-have performance NFR** and one **must-have usability NFR** were thoroughly verified using appropriate methods.
 - Remaining must-have and should-have NFRs were verified using manual testing, tool-based checks, and measured metrics.
-- All verification results are documented and align with real-life usage scenarios.
 
 ---
 
