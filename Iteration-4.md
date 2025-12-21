@@ -5,12 +5,12 @@
 - [x] UC-2: Map Unrecognized Headers
 - [x] UC-3: Import Valid Participant Data
 - [x] UC-4: Search and Filter Participants
-- [x] UC-5: Export or Erase Personal Data (GDPR)
+- [ ] UC-5: Export or Erase Personal Data (GDPR)
 - [x] UC-6: Configure and Generate Teams (Automatic Formation)
 - [x] UC-7: Manually Adjust Teams (Visual Interface)
 - [x] UC-8: View and Compare Team Suggestions
-- [x] UC-9: View Organizer Guidelines Page
-- [x] UC-11: Manage User Roles and Permissions
+- [ ] UC-9: View Organizer Guidelines Page
+- [ ] UC-11: Manage User Roles and Permissions
 - [x] UC-12: Import Participant Data from External Tools
 - [x] UC-13: Export Final Teams to Communication Tools
 - [x] UC-14: Access Responsive Web Interface
@@ -18,7 +18,7 @@
 - [x] UC-16: Create & Configure Hackathon
 - [x] UC-17: Create or Edit Questionnaire
 - [x] UC-18: Submit Questionnaire Answers
-- [x] UC-19: View & Manage Team Profile
+- [ ] UC-19: View & Manage Team Profile
 
 ### Functionality status:
 - **Working features:**
