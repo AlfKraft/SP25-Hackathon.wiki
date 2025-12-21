@@ -95,10 +95,15 @@
 ---
 
 ### E2E Tests (minimum 2 core use cases)
-- UC-1: Validate Upload File (Pre-Processing)
-- UC-6: Configure and Generate Teams
 
-(E2E test execution evidence attached)
+Automated end-to-end (E2E) tests are **not included in the CI/CD pipeline** for this iteration.
+
+The core use cases were **tested manually by the client** during acceptance testing:
+
+**Notes:**
+- E2E tests were temporarily removed from CI/CD due to instability and incomplete backend–frontend synchronization at the time of integration.
+- Manual acceptance testing was performed instead to validate the end-to-end behavior of these flows.
+- The results of these tests were reviewed and confirmed by the client.
 
 ---
 
