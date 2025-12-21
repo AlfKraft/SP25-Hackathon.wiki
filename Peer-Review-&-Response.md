@@ -72,7 +72,7 @@ This is a valid observation. The `.idea` directory was added unintentionally and
 **Review finding:** No root README or installation guide.
 
 **Response:**  
-Correct. Documentation is missing in the reviewed branch. A complete root-level README will be added to the client's repo once we have agreed upon project delivery details.
+Correct. Documentation is missing in the reviewed branch. A complete root-level README is now available.
 
 ---
 
