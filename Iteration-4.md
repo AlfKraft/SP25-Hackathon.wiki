@@ -338,31 +338,113 @@ The usability requirement is **largely satisfied**, with minor usability improve
 - Remaining must-have and should-have NFRs were verified using manual testing, tool-based checks, and measured metrics.
 - All verification results are documented and align with real-life usage scenarios.
 
+---
+
+## Collaboration Infrastructure & Continuous Integration (CI)
+
+This section describes how collaboration practices and the CI environment were used during Iteration 4.
 
 ---
 
-## 7. Release Notes
+## 1. Continuous Integration (CI)
 
-- **Release version:** v0.4.0
-- **Added:**
-  - Full questionnaire lifecycle (creation, editing, submission)
-  - Automatic and manual team formation engine
-  - Role-based access control
-- **Fixed:**
-  - Import validation edge cases
-  - UI consistency issues
-- **Known issues:**
-  - Minor non-blocking UI edge cases documented in issue tracker
+A Continuous Integration (CI) environment is configured and was actively used throughout the iteration.
+
+### CI Environment
+- The CI pipeline is implemented using **GitHub Actions**.
+- The pipeline monitors the version control system and is triggered automatically on pushes.
+- Each run:
+  - Checks out the latest code
+  - Builds the backend and frontend
+  - Executes automated unit and integration tests
+  - Produces build artifacts
+  - Deploys the application to hosted environments
+
+### Deployment
+- **Backend** is deployed automatically to an **AWS EC2** instance using the CI pipeline.
+- **Frontend** is deployed using **Vercel**, with deployments triggered automatically on repository updates.
+- Deployed applications are accessible to the customer and course organizers.
+
+### Reliability & Clean Environment Requirement
+- The CI pipeline is able to **build, test, and deploy the application on a clean machine**.
+- All dependencies are declared explicitly.
+- No manual environment configuration is required for successful builds.
+
+### Failure Handling
+- Build or test failures cause the pipeline to fail.
+- Errors are visible in GitHub Actions logs and reported to the team.
+- Failed builds prevent deployment until issues are resolved.
+
+### Evidence
+- GitHub Actions run history - https://github.com/AlfKraft/SP25-Hackathon/actions
+- Vercel deployment logs and deployment history - https://vercel.com/alfreds-projects-39595e7a/~/deployments
+- Backend deployment logs are visible in Github Actions
 
 ---
 
-## 8. Project Management Proof
+## 2. Collaboration Infrastructure
 
-### Version Control:
-- Frequent commits:
-  - https://github.com/AlfKraft/SP25-Hackathon/commits/develop
-  - https://github.com/AlfKraft/SP25-Hackathon/commits/front
-- Commits linked to issues: **Yes**
+### Version Control
+- GitHub is used as the primary version control system.
+- Commits were made regularly throughout the iteration.
+- Commits are linked to issues in the issue tracker where applicable.
+- Released versions are tagged for traceability.
 
-### Requirements updated in wiki:
-- **Yes**
+### Documentation & Requirements Management
+- Requirements are documented and updated in the project Wiki.
+- Changes to requirements are recorded when applicable.
+- Meeting notes and relevant discussions are documented.
+
+### Issue Tracking
+- GitHub Issues are used as the issue tracking system.
+- Issues reflect the current snapshot of requirements.
+- Completed issues are marked as done.
+- New issues are created and assigned as needed.
+- Issues are linked to use cases where meaningful.
+- All issues have an assigned owner and a target milestone or deadline.
+
+---
+
+## Release Notes – Iteration 4 (v0.4.0)
+
+This release focuses on completing and stabilizing the core functionality of the system, improving reliability, and verifying non-functional requirements.
+
+---
+
+## Added
+
+### Core Functionality
+- Completed end-to-end participant import workflow, including:
+  - CSV/XLSX validation
+  - Header mapping
+  - Deduplication and transactional safety
+- Finalized questionnaire lifecycle:
+  - Questionnaire creation and editing
+  - Participant questionnaire submission
+- Completed hackathon creation and configuration flow
+- Improved automatic team generation logic with performance optimizations
+- Enabled manual team adjustments with live score recalculation
+
+### Quality & Verification
+- Added extensive unit and service-level test coverage for core backend logic
+- Performed internal acceptance testing for critical use cases
+- Verified performance and usability non-functional requirements
+
+---
+
+## Modified
+
+- Refactored backend services for better separation of concerns and maintainability
+- Improved validation error handling and user feedback
+- Enhanced UI responsiveness and loading indicators
+- Improved team generation stability and balancing heuristics
+- Updated documentation and Wiki pages to reflect final system state
+
+---
+
+## Fixed
+
+- Fixed CSV/XLSX header mapping edge cases
+- Fixed multiple CI/CD pipeline configuration issues
+- Team generation logic
+- Frontend - backend communication
