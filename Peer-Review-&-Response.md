@@ -52,49 +52,6 @@ As a result, many findings reflect the **intentional incompleteness of the revie
 
 ## 3. Peer Review Response
 
-### Backend Implementation
-**Review finding:** No backend code present.
-
-**Response:**  
-The backend is fully implemented in the `develop` branch, including participant import, hackathon management, questionnaire lifecycle, and team generation. The `main` branch only contained the project structure by design and was not intended for functional evaluation at that time.
-
----
-
-### `.idea` Directory Committed
-**Review finding:** `.idea` directory should not be committed.
-
-**Response:**  
-This is a valid observation. The `.idea` directory was added unintentionally and has been addressed by updating `.gitignore` in the development branch. It will not be present in the final release.
-
----
-
-### Missing README / Installation Documentation
-**Review finding:** No root README or installation guide.
-
-**Response:**  
-Correct. Documentation is missing in the reviewed branch. A complete root-level README is now available.
-
----
-
-### Acceptance Test Failures (AT-02, AT-04, AT-05, AT-06, AT-07, AT-08)
-**Review finding:** Multiple core features failed or were non-functional.
-
-**Response:**  
-All listed failures stem from backend-dependent functionality that was not present in the reviewed branch. These use cases are fully implemented, tested, and integrated in the `develop` branch, including:
-- CSV/XLSX validation and import
-- Search and filtering logic
-- Team generation engine
-- Hackathon creation and validation
-
-The `main` branch contained only UI at the time of the review.
-
----
-
-### CI/CD Visibility
-**Review finding:** CI/CD and testing not observed.
-
-## 3. Peer Review Response
-
 Below we address the points raised in the peer review and clarify the project state at the time of evaluation.
 
 ---
