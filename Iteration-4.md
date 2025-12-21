@@ -22,7 +22,7 @@
 
 ### Functionality status:
 - **Working features:**
-  - End-to-end participant import with validation, header mapping, and deduplication
+  - End-to-end participant import with validation, header mapping, and duplication
   - Hackathon creation and configuration with lifecycle control (DRAFT state)
   - Questionnaire editor and participant submission flow
   - Automatic team generation with scoring and manual adjustment via drag-and-drop
