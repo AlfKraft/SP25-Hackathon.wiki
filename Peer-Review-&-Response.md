@@ -72,11 +72,7 @@ This is a valid observation. The `.idea` directory was added unintentionally and
 **Review finding:** No root README or installation guide.
 
 **Response:**  
-Correct. Documentation was missing in the reviewed branch. A complete root-level README now exists in the `develop` branch, covering:
-- Prerequisites
-- Backend and frontend setup
-- Environment configuration
-- Run and build instructions
+Correct. Documentation is missing in the reviewed branch. A complete root-level README will be added to the client's repo once we have agreed upon project delivery details.
 
 ---
 
@@ -90,7 +86,7 @@ All listed failures stem from backend-dependent functionality that was not prese
 - Team generation engine
 - Hackathon creation and validation
 
-The `main` branch contained placeholder UI components without backend connectivity.
+The `main` branch contained only UI at the time of the review.
 
 ---
 
@@ -98,23 +94,17 @@ The `main` branch contained placeholder UI components without backend connectivi
 **Review finding:** CI/CD and testing not observed.
 
 **Response:**  
-CI/CD pipelines and automated tests are configured to run on the `develop` and release branches. At the time of review, `main` intentionally excluded these pipelines until final merge.
-
+CI/CD pipelines and automated tests are configured to run on the `develop`.
 ---
 
 ## 4. Resolution
 
-- The peer review feedback was carefully analyzed.
+- The peer review feedback was analyzed.
 - Documentation, ignored files, and branch clarity issues were addressed.
-- All raised points are either resolved or explained by branch scope.
-- A full peer review response has been provided as required by Iteration 4 deliverables.
+- All raised points are either resolved or explained.
+- A full peer review response has been provided.
 
-If needed, the project can be re-evaluated using the `develop` branch, which contains the complete implementation, tests, and CI/CD pipelines.
+Unfortunately, the reviewers did not contact me directly regarding any issues, and I received the peer review only a few hours before the response deadline.
+If needed, the project can be re-evaluated using the `main` branch, which is now up-to-date
 
----
 
-## 5. Conclusion
-
-We appreciate the detailed peer review and the time invested by Team A18. The feedback helped identify documentation and repository hygiene issues and provided an opportunity to clarify our branching and release strategy.
-
-All core functionality required by the course has been implemented and verified in the development branch and is ready for final release.
