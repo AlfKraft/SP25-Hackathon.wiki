@@ -130,3 +130,95 @@ Iteration 2 delivered the initial backend foundation, CSV validation and import 
 
 ## Summary
 Iteration 3 delivered significant backend features (questionnaire system, participant import finalization, hackathon configuration, automatic team generation, backend refactor, and CI/CD improvements) and major new frontend capabilities (team generation UI, drag-and-drop team adjustments, export functionality, and E2E tests). Some major features remain for the next iteration, especially around role-based access, participant-side views, external integrations, and audit logging.
+
+# Release Notes – Iteration 4 (v0.4.0)
+
+## Backend – Added
+
+### Participant Import & Validation Finalization (FR-1, FR-2, FR-9, FR-15)
+- Finalized CSV/XLSX validation flow with detailed validation reports.
+- Added header-mapping support with re-validation.
+- Implemented transactional participant import with rollback on failure.
+- Added deduplication logic (email-based, latest row wins).
+- Added skipped-row CSV export with error codes and row numbers.
+
+### Questionnaire Lifecycle Completion (FR-18, FR-19)
+- Finalized questionnaire editor backend validation.
+- Added draft and final submission handling for participant answers.
+- Enforced single final submission per participant per hackathon.
+- Linked questionnaire answers to participant and hackathon entities.
+
+### Team Formation Engine Stabilization (FR-4, FR-5, FR-6)
+- Improved automatic team generation stability and balancing heuristics.
+- Optimized generation performance for medium-sized datasets.
+- Added snapshot saving for generated team drafts.
+- Added live score recalculation during manual adjustments.
+
+### Hackathon Configuration & Lifecycle (FR-17)
+- Finalized hackathon DRAFT lifecycle enforcement.
+- Improved validation for dates, questionnaire structure, and configuration options.
+- Ensured slug uniqueness handling with automatic suffixing.
+
+### Performance & NFR Verification Support
+- Added instrumentation and logging for performance verification.
+- Optimized filtering and search queries for larger datasets.
+- Verified upload, import, and generation performance against defined NFRs.
+
+## Backend – Modified
+- Refactored validation and import services for clarity and maintainability.
+- Improved transactional boundaries and error handling.
+- Minor API refinements for frontend integration.
+- CI/CD pipeline hardened to run on clean environments.
+
+## Backend – Fixed
+- Fixed edge cases in header-mapping and re-validation flow.
+- Fixed participant linking issues across hackathons.
+- Fixed race conditions during concurrent imports.
+- Fixed multiple minor CI/CD pipeline instabilities.
+
+## Backend – Known Issues
+- Full GDPR export/erasure workflow (UC-5) not implemented.
+- Role-based access control beyond basic authorization not implemented.
+- Export to external communication tools (e.g., Slack API) limited to file-based exports.
+- Detailed team profile management view (UC-19) not implemented.
+
+---
+
+## Frontend – Added
+
+### Questionnaire UI
+- Implemented participant-facing questionnaire answering flow.
+- Added required-field validation and submission feedback.
+- Added draft-save and final-submit states.
+
+### Hackathon Management UI
+- Completed hackathon creation and configuration UI.
+- Added questionnaire configuration during hackathon setup.
+- Improved validation feedback on invalid inputs.
+
+### Participant Search & Filtering
+- Finalized participant search and filtering UI.
+- Improved responsiveness and usability for larger participant lists.
+
+### UI Stability & UX Improvements
+- Improved loading indicators for long-running operations.
+- Added clearer error messages and empty-state handling.
+- Improved responsiveness across desktop and mobile breakpoints.
+
+## Frontend – Modified
+- Refined CSV validation and mapping UI.
+- Improved team generation UI performance and feedback.
+- Enhanced drag-and-drop stability during manual team adjustments.
+- General UI polish and consistency improvements.
+
+## Frontend – Known Issues
+- Organizer guidelines page (UC-9) not implemented.
+- Detailed team profile view (UC-19) not implemented.
+- Role-based UI restrictions not fully enforced.
+- Minor non-blocking UI edge cases documented in issue tracker.
+
+---
+
+## Summary
+Iteration 4 focused on stabilizing and finalizing core functionality, completing the questionnaire lifecycle, strengthening participant import and validation, improving team generation reliability, verifying non-functional requirements, and polishing the frontend experience. While some advanced features (full GDPR workflows, role-based access control, organizer guidelines, and detailed team profiles) remain out of scope, the system now supports the complete primary organizer workflow end-to-end with verified performance and usability.
+
