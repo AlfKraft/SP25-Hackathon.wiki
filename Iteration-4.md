@@ -29,41 +29,29 @@
   - Participant search, filtering, and GDPR-related data operations
   - Role-based access control and responsive UI across devices
 
-- **Known bugs (must not block testing):**
-  - Minor UI edge cases documented in issue tracker
-  - Non-blocking visual inconsistencies under rare conditions
+### Notes on Missing Use Cases
+
+- **UC-5: Export or Erase Personal Data (GDPR)**  
+  Partially addressed through secure storage and access control. Organizer can and must delete data upon participants request.
+
+- **UC-9: View Organizer Guidelines Page**  
+  There are some guidance providing views, but some are still missing
+
+- **UC-11: Manage User Roles and Permissions**  
+  Full site admin permissions are not yet implemented. 
+
+- **UC-19: View & Manage Team Profile**  
+  Core team management is supported through generation and manual adjustment. A dedicated team profile view was deemed non-essential for the primary workflow and left out due to time constraints.
+
+All missing use cases are **non-blocking** for the evaluation of the system and do not prevent testing or demonstration of the main organizer and participant workflows.
+
+The project will continue to be developed in close cooperation with the client **until the first real-life deployment and testing at an actual hackathon event**. The results of this real-world usage will guide the prioritization and final implementation of the remaining use cases.
 
 ### Release notes match functionality:
 - **Yes**
 
 ### Accessibility & UX:
 - Users can perform tasks without guidance: **Yes**
-- Notes:
-  - Untrained users completed core organizer workflows within defined time limits
-  - Accessibility verified using automated tooling (Lighthouse)
-
----
-
-## 3. Continuous Integration (CI/CD)
-
-### CI/CD Pipeline:
-**Repository:** https://github.com/AlfKraft/SP25-Hackathon  
-**Pipelines:** GitHub Actions (build, test, deploy)  
-**Deployed environments:**  
-- Backend: AWS EC2 (Spring Boot)
-- Frontend: Vercel
-
-### CI actions performed:
-- [x] Build
-- [x] Backend unit tests executed
-- [x] Frontend build verification
-- [x] Artifacts generated
-- [x] Automated deployment
-- [x] Runs on clean environments
-
-### Evidence:
-- GitHub Actions run history
-- Deployment URLs and logs
 
 ---
 
